@@ -484,6 +484,15 @@ nav svg {
     display: none;
 }
 
+.form-success {
+    margin: 0;
+    color: #176b3a;
+}
+
+.form-success[hidden] {
+    display: none;
+}
+
 form input[aria-invalid="true"],
 form textarea[aria-invalid="true"] {
     border-color: #b42318;

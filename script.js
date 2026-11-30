@@ -118,6 +118,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    const successMessage = document.getElementById("form-success");
+
+    if (!successMessage) {
+        console.error("[Contact] Success message element is missing.");
+        return;
+    }
+
     const fields = ["name", "email", "message"]
         .map((id) => document.getElementById(id));
 
@@ -162,22 +169,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     fields.forEach((field) => {
-        field.addEventListener("input", () => validateField(field));
+        field.addEventListener("input", () => {
+            successMessage.hidden = true;
+            validateField(field);
+        });
         field.addEventListener("blur", () => validateField(field));
     });
 
     contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
         const isValid = fields.every((field) => validateField(field));
 
         console.debug("[Contact] Submit validation:", { isValid });
 
         if (!isValid) {
-            event.preventDefault();
-
             fields
                 .find((field) => field.getAttribute("aria-invalid") === "true")
                 ?.focus();
+            return;
         }
+
+        successMessage.textContent =
+            "Your message passed validation, but this demo form is not connected to a delivery service.";
+        successMessage.hidden = false;
     });
 });
 
